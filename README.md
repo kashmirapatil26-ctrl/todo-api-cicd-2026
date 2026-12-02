@@ -22,3 +22,4 @@ To running tests
 ```
 npm test
 ```
+GitHub Actions CI pipeline configured for automated testing.
