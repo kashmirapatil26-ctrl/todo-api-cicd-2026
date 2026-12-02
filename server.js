@@ -20,10 +20,12 @@ app.use('/', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 const server = http.createServer(app);
 
-const port = (process.env.PORT || 5000);
+const port = process.env.PORT || 5000;
 
-server.listen(port);
+if (require.main === module) {
+    server.listen(port, () => {
+        console.debug('Server listening on port ' + port);
+    });
+}
 
-console.debug('Server listening on port ' + port);
-
-module.exports=app;
+module.exports = app;
